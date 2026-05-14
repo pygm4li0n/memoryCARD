@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MILIMARS — DROP 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Condensed:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;
+  --fg:#F0EDE6;
+  --green:#39FF14;
+  --muted:#888880;
+  --line:rgba(240,237,230,.12);
+  --line-med:rgba(240,237,230,.22);
+  --line-hi:rgba(240,237,230,.4);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:'IBM Plex Mono',monospace;
+  color:var(--fg);
+  background:var(--bg);
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:0 2rem;
+  height:56px;
+  border-bottom:1px solid var(--line-med);
+  background:var(--bg);
+}
+.brand{
+  font-family:'Anton',sans-serif;
+  font-size:1.45rem;
+  letter-spacing:.12em;
+  line-height:1;
+}
+.brand .g{color:var(--green)}
+.nav-loc{
+  font-size:.65rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:center;
+}
+.nav-right{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:1.2rem;
+}
+.nav-wa{
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--green);
+  border-bottom:1px solid var(--green);
+  padding-bottom:1px;
+  transition:opacity .15s;
+}
+.nav-wa:hover{opacity:.72}
+.cart-toggle{
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  border:none;
+  background:none;
+  color:var(--fg);
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.cart-count{
+  display:grid;
+  place-items:center;
+  min-width:20px;
+  height:20px;
+  border:1px solid var(--fg);
+  font-size:.65rem;
+  font-weight:700;
+  transform:scale(0);
+  transition:transform .2s,background .2s,color .2s;
+}
+.cart-count.on{transform:scale(1)}
+.cart-count.filled{background:var(--green);border-color:var(--green);color:var(--bg)}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:calc(100svh - 56px);
+  border-bottom:1px solid var(--line-med);
+  overflow:hidden;
+}
+.hero-left{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:3rem 2.5rem;
+  border-right:1px solid var(--line-med);
+  position:relative;
+}
+.hero-eyebrow{
+  position:absolute;
+  top:2rem;
+  left:2.5rem;
+  font-size:.62rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-num{
+  position:absolute;
+  top:2rem;
+  right:2.5rem;
+  font-family:'Anton',sans-serif;
+  font-size:.95rem;
+  letter-spacing:.18em;
+  color:var(--line-hi);
+}
+.hero-title{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(5.5rem,13vw,11rem);
+  line-height:.84;
+  letter-spacing:.04em;
+  color:var(--fg);
+}
+.hero-title .g{color:var(--green)}
+.hero-sub{
+  margin-top:2rem;
+  max-width:380px;
+  font-size:.78rem;
+  line-height:1.9;
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:1.5rem;
+  margin-top:2.5rem;
+}
+.btn-primary{
+  border:none;
+  background:var(--fg);
+  color:var(--bg);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  padding:.9rem 2rem;
+  transition:background .15s,color .15s;
+}
+.btn-primary:hover{background:var(--green)}
+.btn-ghost{
+  border:none;
+  background:none;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.68rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:4px;
+  transition:color .15s;
+}
+.btn-ghost:hover{color:var(--fg)}
+
+.hero-right{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  background:rgba(57,255,20,.03);
+}
+.hero-img-wrap{
+  width:min(420px,82%);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+}
+.hero-img-wrap img{
+  width:100%;
+  object-fit:contain;
+  filter:brightness(1.04) contrast(1.02);
+  mix-blend-mode:lighten;
+}
+.hero-price-tag{
+  position:absolute;
+  bottom:2rem;
+  right:2.5rem;
+  border:1px solid var(--line-med);
+  padding:1.2rem 1.6rem;
+  background:var(--bg);
+}
+.hero-price-tag small{
+  display:block;
+  font-size:.58rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:.4rem;
+}
+.hero-price-tag strong{
+  display:block;
+  font-family:'Anton',sans-serif;
+  font-size:3.8rem;
+  line-height:.85;
+  letter-spacing:.04em;
+  color:var(--fg);
+}
+.hero-price-tag strong span{color:var(--green)}
+
+/* ─── TICKER ─── */
+.ticker{
+  overflow:hidden;
+  border-bottom:1px solid var(--line-med);
+  padding:.72rem 0;
+  background:#040404;
+}
+.ticker-track{
+  display:flex;
+  width:max-content;
+  gap:3rem;
+  animation:ticker 28s linear infinite;
+}
+.ticker-track span{
+  font-size:.62rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.ticker-track .hit{color:var(--green)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTION ─── */
+.section{
+  max-width:1440px;
+  margin:0 auto;
+  padding:5rem 2.5rem;
+}
+.section-head{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:end;
+  gap:2rem;
+  margin-bottom:3.5rem;
+  padding-bottom:2rem;
+  border-bottom:1px solid var(--line-med);
+}
+.section-kicker{
+  display:block;
+  font-size:.6rem;
+  letter-spacing:.36em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:.6rem;
+}
+.section-title{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(3.2rem,7vw,5.5rem);
+  line-height:.85;
+  letter-spacing:.06em;
+}
+.section-title .g{color:var(--green)}
+.section-note{
+  max-width:380px;
+  justify-self:end;
+  font-size:.72rem;
+  line-height:1.9;
+  color:var(--muted);
+  letter-spacing:.04em;
+  text-align:right;
+}
+
+/* ─── PRODUCT GRID ─── */
+.products{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;
+  border:1px solid var(--line-med);
+}
+.card{
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  border-right:1px solid var(--line-med);
+  position:relative;
+  transition:background .2s;
+}
+.card:nth-child(even){border-right:none}
+.card:nth-child(1),.card:nth-child(2){border-bottom:1px solid var(--line-med)}
+.card:hover{background:#0e0e0e}
+.card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1.2rem 1.5rem;
+  border-bottom:1px solid var(--line);
+}
+.badge{
+  font-family:'Anton',sans-serif;
+  font-size:.68rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--bg);
+  background:var(--fg);
+  padding:.28rem .7rem;
+}
+.sku{
+  font-size:.6rem;
+  letter-spacing:.28em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+.card-media{
+  aspect-ratio:1/1;
+  display:grid;
+  place-items:center;
+  padding:2.5rem;
+  background:rgba(57,255,20,.025);
+  overflow:hidden;
+}
+.card-media img{
+  width:100%;
+  object-fit:contain;
+  filter:brightness(1.04) contrast(1.02);
+  mix-blend-mode:lighten;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.card:hover .card-media img{transform:scale(1.04)}
+.card-body{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:1.4rem;
+  padding:1.5rem;
+}
+.card-copy h3{
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-size:1.05rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  margin-bottom:.3rem;
+}
+.card-copy p{
+  font-size:.7rem;
+  line-height:1.8;
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+.card-meta{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1rem;
+}
+.price-label{
+  font-size:.55rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+  display:block;
+  margin-bottom:.2rem;
+}
+.price{
+  font-family:'Anton',sans-serif;
+  font-size:3.4rem;
+  line-height:.82;
+  letter-spacing:.04em;
+  color:var(--fg);
+}
+.price span{color:var(--green)}
+.sizes{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:.4rem;
+}
+.size-btn{
+  border:1px solid var(--line-med);
+  background:none;
+  color:var(--muted);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.65rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  padding:.4rem .6rem;
+  min-width:38px;
+  transition:all .15s;
+}
+.size-btn:hover{border-color:var(--line-hi);color:var(--fg)}
+.size-btn.active{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.card-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  margin:-1.5rem;
+  margin-top:0;
+  border-top:1px solid var(--line-med);
+}
+.card-btn{
+  border:none;
+  background:none;
+  color:var(--fg);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.65rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  padding:1rem;
+  transition:background .15s,color .15s;
+  border-right:1px solid var(--line-med);
+}
+.card-btn:last-child{border-right:none;color:var(--muted)}
+.card-btn:hover{background:var(--fg);color:var(--bg)}
+
+/* ─── ABOUT ─── */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  border:1px solid var(--line-med);
+}
+.about-col{
+  padding:3.5rem;
+  background:var(--bg);
+  border-right:1px solid var(--line-med);
+}
+.about-col:last-child{border-right:none}
+.about-mark{
+  width:64px;
+  margin-bottom:2rem;
+  filter:brightness(1.04) contrast(1.02);
+  mix-blend-mode:lighten;
+}
+.about-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  border-top:1px solid var(--line-med);
+}
+.about-list li{
+  padding:1rem 0;
+  border-bottom:1px solid var(--line-med);
+  font-size:.72rem;
+  line-height:1.8;
+  color:var(--muted);
+  letter-spacing:.04em;
+  display:flex;
+  align-items:flex-start;
+  gap:.8rem;
+}
+.about-list li::before{
+  content:"—";
+  color:var(--green);
+  flex-shrink:0;
+  margin-top:.05em;
+}
+.about-heading{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(2.6rem,5vw,4.4rem);
+  line-height:.84;
+  letter-spacing:.05em;
+  margin-bottom:1.5rem;
+}
+.about-heading .g{color:var(--green)}
+.about-body{
+  font-size:.76rem;
+  line-height:1.9;
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+.about-body+.about-body{margin-top:.9rem}
+
+/* ─── CART ─── */
+.cart-overlay{
+  position:fixed;
+  inset:0;
+  z-index:39;
+  background:rgba(0,0,0,.7);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+}
+.cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-panel{
+  position:fixed;
+  top:0;right:0;
+  z-index:40;
+  width:min(480px,100%);
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  border-left:1px solid var(--line-med);
+  transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.16,1,.3,1);
+}
+.cart-panel.open{transform:none}
+.cart-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1.4rem 1.8rem;
+  border-bottom:1px solid var(--line-med);
+}
+.cart-head h3{
+  font-family:'Anton',sans-serif;
+  font-size:1.6rem;
+  letter-spacing:.08em;
+}
+.close-btn{
+  border:1px solid var(--line-med);
+  background:none;
+  color:var(--fg);
+  width:36px;height:36px;
+  font-size:.9rem;
+  transition:border-color .15s,background .15s;
+}
+.close-btn:hover{border-color:var(--line-hi);background:var(--fg);color:var(--bg)}
+.cart-items{flex:1;overflow:auto;padding:0 1.8rem}
+.empty{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:var(--muted);
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  line-height:1.9;
+}
+.cart-item{
+  display:grid;
+  grid-template-columns:68px 1fr auto;
+  gap:1rem;
+  padding:1.4rem 0;
+  border-bottom:1px solid var(--line-med);
+}
+.cart-item img{
+  width:68px;height:68px;
+  object-fit:contain;
+  border:1px solid var(--line-med);
+  padding:.3rem;
+  mix-blend-mode:lighten;
+}
+.cart-item h4{
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:.2rem;
+}
+.cart-item p{color:var(--muted);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.line-price{
+  margin-top:.5rem;
+  font-family:'Anton',sans-serif;
+  font-size:1.5rem;
+  letter-spacing:.04em;
+  color:var(--green);
+}
+.qty{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qty-btn{
+  border:1px solid var(--line-med);
+  background:none;
+  color:var(--fg);
+  width:28px;height:28px;
+  font-size:.9rem;
+  transition:background .15s;
+}
+.qty-btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.qty span{font-size:.72rem;min-width:18px;text-align:center}
+.remove-btn{
+  align-self:start;
+  border:1px solid var(--line-med);
+  background:none;
+  color:var(--muted);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.6rem;
+  letter-spacing:.1em;
+  padding:.4rem .6rem;
+  text-transform:uppercase;
+  transition:all .15s;
+}
+.remove-btn:hover{border-color:var(--fg);color:var(--fg)}
+.cart-foot{
+  border-top:1px solid var(--line-med);
+  padding:1.4rem 1.8rem;
+}
+.total-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:1.2rem;
+}
+.total-kicker{
+  display:block;
+  font-size:.58rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:.3rem;
+}
+.total-value{
+  font-family:'Anton',sans-serif;
+  font-size:2.8rem;
+  line-height:.85;
+  letter-spacing:.04em;
+}
+.total-value span{color:var(--green)}
+.cart-text{font-size:.68rem;line-height:1.8;color:var(--muted);margin-bottom:1rem;letter-spacing:.04em}
+.wa-buy{
+  width:100%;
+  border:none;
+  background:var(--fg);
+  color:var(--bg);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  padding:1rem;
+  transition:background .15s;
+}
+.wa-buy:hover:not(:disabled){background:var(--green)}
+.wa-buy:disabled{opacity:.38;cursor:not-allowed}
+.cart-note{margin-top:.8rem;font-size:.6rem;letter-spacing:.12em;color:var(--muted);text-align:center;text-transform:uppercase}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:1.5rem;
+  z-index:45;
+  transform:translate(-50%,16px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s,transform .2s;
+  border:1px solid var(--line-med);
+  background:var(--bg);
+  color:var(--fg);
+  font-size:.65rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  padding:.8rem 1.4rem;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ─── FOOTER ─── */
+footer{
+  border-top:1px solid var(--line-med);
+  padding:1.8rem 2.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+footer p{
+  font-size:.6rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+footer strong{color:var(--fg)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{border-right:none;border-bottom:1px solid var(--line-med);padding:5rem 1.8rem 2.5rem}
+  .hero-right{padding:2.5rem 1.8rem;min-height:380px}
+  .hero-price-tag{bottom:1.5rem;right:1.8rem}
+  .section-head{grid-template-columns:1fr}
+  .section-note{text-align:left;justify-self:start}
+  .about-grid{grid-template-columns:1fr}
+  .about-col{border-right:none;border-bottom:1px solid var(--line-med);padding:2.5rem 1.8rem}
+  .about-col:last-child{border-bottom:none}
+}
+@media(max-width:680px){
+  nav{grid-template-columns:1fr auto;padding:0 1.2rem}
+  .nav-loc{display:none}
+  .products{grid-template-columns:1fr}
+  .card:nth-child(even){border-right:none}
+  .card:nth-child(1){border-bottom:1px solid var(--line-med)}
+  .card:nth-child(2){border-bottom:1px solid var(--line-med)}
+  .card:nth-child(3){border-bottom:1px solid var(--line-med)}
+  .card:nth-child(n){border-right:none}
+  .section{padding:3.5rem 1.5rem}
+  .hero-left{padding:4rem 1.5rem 2rem}
+  .hero-right{padding:2rem 1.5rem}
+  .card-meta{flex-direction:column;align-items:flex-start}
+  .sizes{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top" aria-label="MiliMars">
+    MILI<span class="g">MARS</span>
+  </a>
+  <div class="nav-loc">Venado Tuerto · Santa Fe</div>
+  <div class="nav-right">
+    <a class="nav-wa" id="navWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="cart-toggle" id="cartToggle" type="button">
+      Carrito
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Drop 2026 · Stock limitado · VT</div>
+      <div class="hero-num">001</div>
+      <h1 class="hero-title">MILI<span class="g">MARS</span></h1>
+      <p class="hero-sub">Remeras con presencia real. Visual limpio, glow blanco y verde. Compra directa desde el carrito.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#coleccion">Ver colección</a>
+        <button class="btn-ghost" id="heroCart" type="button">Abrir carrito</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <img src="https://i.postimg.cc/vTN03832/Lower-Res.png" alt="MiliMars Logo" />
+      </div>
+      <div class="hero-price-tag">
+        <small>Precio por remera</small>
+        <strong>$25<span>K</span></strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <section class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="coleccion">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Colección 2026</span>
+        <h2 class="section-title">NEON <span class="g">DROPS</span></h2>
+      </div>
+      <p class="section-note">Seleccionás talle, agregás al carrito y el botón manda exactamente lo elegido.</p>
+    </div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">La marca</span>
+        <h2 class="section-title">SOBRE <span class="g">MM</span></h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-col">
+        <img class="about-mark" src="https://i.postimg.cc/vTN03832/Lower-Res.png" alt="Logo" />
+        <ul class="about-list">
+          <li>Composición limpia con foco real en marca y producto.</li>
+          <li>Carrito simple, persistente y directo al pedido.</li>
+          <li>Presentación de precio con más carácter y más contraste.</li>
+          <li>Todo el pedido sale por WhatsApp sin formularios.</li>
+        </ul>
+      </div>
+      <div class="about-col">
+        <h3 class="about-heading">MILI<span class="g">MARS</span><br>VT · SFE</h3>
+        <p class="about-body">La página queda armada para vender: producto al frente, marca fuerte arriba y recorrido corto hasta la compra.</p>
+        <p class="about-body">Todo el pedido sale por WhatsApp con prendas, talles, cantidades y total, sin formularios intermedios.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Carrito" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Carrito</h3>
+    <button class="close-btn" id="closeCart" type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="total-row">
+      <div>
+        <span class="total-kicker">Total</span>
+        <strong class="total-value" id="totalValue">$0</strong>
+      </div>
+    </div>
+    <p class="cart-text">El pedido se envía directo por WhatsApp con todo lo que agregaste.</p>
+    <button class="wa-buy" id="waBuy" type="button">Comprar por WhatsApp</button>
+    <p class="cart-note">Pago y envío se coordinan por chat</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p><strong>MiliMars</strong> · Venado Tuerto · Santa Fe · Argentina</p>
+  <p>Drop 2026 · Stock limitado</p>
+</footer>
+
+<script>
+const WA_NUMBER = "5493462000000";
+const PRICE = 25000;
+const STORAGE_KEY = "milimars-cart-v5";
+const SIZES = ["XS","S","M","L","XL"];
+
+const products = [
+  {id:1,name:"Drop 01",detail:"Corte amplio · Algodón 100% · Unisex",img:"https://imglink.cc/cdn/UoliTM1FCv.png",tag:"New"},
+  {id:2,name:"Drop 02",detail:"Peso medio · Estampa exclusiva · Base neutra",img:"https://imglink.cc/i/rXOlcOR-P6",tag:"Hot"},
+  {id:3,name:"Drop 03",detail:"Tela premium · Tiraje corto · Edición especial",img:"https://imglink.cc/cdn/3w21rP1wWE.png",tag:"Ltd"},
+  {id:4,name:"Drop 04",detail:"Signature series · Calce relajado · 2026",img:"https://imglink.cc/cdn/Vw66pw01zG.png",tag:"Epic"}
+];
+
+const state = {
+  cart:[],
+  sel:Object.fromEntries(products.map(p=>[p.id,"M"]))
+};
+
+const el = {
+  tickerTrack:document.getElementById("tickerTrack"),
+  products:document.getElementById("products"),
+  navWa:document.getElementById("navWa"),
+  heroCart:document.getElementById("heroCart"),
+  cartToggle:document.getElementById("cartToggle"),
+  cartCount:document.getElementById("cartCount"),
+  cartOverlay:document.getElementById("cartOverlay"),
+  cartPanel:document.getElementById("cartPanel"),
+  closeCart:document.getElementById("closeCart"),
+  cartItems:document.getElementById("cartItems"),
+  totalValue:document.getElementById("totalValue"),
+  waBuy:document.getElementById("waBuy"),
+  toast:document.getElementById("toast")
+};
+
+let toastTimer;
+const fmt = v => "$"+v.toLocaleString("es-AR");
+const saveCart = () => localStorage.setItem(STORAGE_KEY,JSON.stringify(state.cart));
+function loadCart(){
+  try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");if(Array.isArray(s))state.cart=s.filter(i=>i&&i.id&&i.size&&i.qty)}
+  catch(_){state.cart=[]}
+}
+
+function buildTicker(){
+  const items=["MiliMars","Venado Tuerto","$25.000","Neon glow","Stock limitado","Compra directa","White glow","Green glow","Drop 2026","Santa Fe"];
+  let h="";
+  for(let i=0;i<5;i++)items.forEach(item=>{h+=`<span class="${item.includes("$")||item.includes("glow")?"hit":""}">${item} ·</span>`});
+  el.tickerTrack.innerHTML=h;
+}
+
+function renderProducts(){
+  el.products.innerHTML=products.map((p,i)=>`
+    <article class="card">
+      <div class="card-top">
+        <span class="badge">${p.tag}</span>
+        <span class="sku">MM-0${i+1}</span>
+      </div>
+      <div class="card-media">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+      </div>
+      <div class="card-body">
+        <div class="card-copy">
+          <h3>${p.name}</h3>
+          <p>${p.detail}</p>
+        </div>
+        <div class="card-meta">
+          <div>
+            <span class="price-label">Precio fijo</span>
+            <div class="price">$25<span>K</span></div>
+          </div>
+          <div class="sizes">
+            ${SIZES.map(s=>`<button class="size-btn${s===state.sel[p.id]?" active":""}" type="button" data-size="${s}" data-product="${p.id}">${s}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="card-btn" type="button" data-add="${p.id}">Agregar</button>
+        <button class="card-btn" type="button" data-open="${p.id}">Agregar + ver</button>
+      </div>
+    </article>
+  `).join("");
+
+  el.products.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{state.sel[+b.dataset.product]=b.dataset.size;renderProducts()}));
+  el.products.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToCart(+b.dataset.add,false)));
+  el.products.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>addToCart(+b.dataset.open,true)));
+}
+
+function addToCart(pid,open){
+  const p=products.find(x=>x.id===pid);if(!p)return;
+  const size=state.sel[pid]||"M";
+  const ex=state.cart.find(x=>x.id===pid&&x.size===size);
+  if(ex)ex.qty++;
+  else state.cart.push({uid:`${pid}-${size}`,id:p.id,name:p.name,size,img:p.img,qty:1});
+  saveCart();renderCart();showToast(`${p.name} · talle ${size}`);
+  if(open)openCart();
+}
+
+function updateQty(uid,d){
+  const it=state.cart.find(x=>x.uid===uid);if(!it)return;
+  it.qty+=d;if(it.qty<=0)state.cart=state.cart.filter(x=>x.uid!==uid);
+  saveCart();renderCart();
+}
+
+function removeItem(uid){state.cart=state.cart.filter(x=>x.uid!==uid);saveCart();renderCart()}
+const getTotal=()=>state.cart.reduce((a,i)=>a+i.qty*PRICE,0);
+
+function renderCart(){
+  const count=state.cart.reduce((a,i)=>a+i.qty,0);
+  el.cartCount.textContent=count;
+  el.cartCount.classList.toggle("on",count>0);
+  el.cartCount.classList.toggle("filled",count>0);
+  el.totalValue.innerHTML=`${fmt(getTotal())}<span> ARS</span>`;
+  el.waBuy.disabled=!state.cart.length;
+  if(!state.cart.length){
+    el.cartItems.innerHTML=`<div class="empty"><div><p>Carrito vacío</p><p style="margin-top:.5rem;font-size:.58rem">Sumá una remera para continuar</p></div></div>`;
+    return;
+  }
+  el.cartItems.innerHTML=state.cart.map(item=>`
+    <article class="cart-item">
+      <img src="${item.img}" alt="${item.name}" />
+      <div>
+        <h4>${item.name}</h4>
+        <p>Talle ${item.size}</p>
+        <div class="line-price">${fmt(item.qty*PRICE)}</div>
+        <div class="qty">
+          <button class="qty-btn" type="button" data-qty="${item.uid}" data-delta="-1">−</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" type="button" data-qty="${item.uid}" data-delta="1">+</button>
+        </div>
+      </div>
+      <button class="remove-btn" type="button" data-remove="${item.uid}">Quitar</button>
+    </article>
+  `).join("");
+  el.cartItems.querySelectorAll("[data-qty]").forEach(b=>b.addEventListener("click",()=>updateQty(b.dataset.qty,+b.dataset.delta)));
+  el.cartItems.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>removeItem(b.dataset.remove)));
+}
+
+function buildOrderLink(){
+  const lines=state.cart.map(i=>`- ${i.name} | Talle ${i.size} | Cant. ${i.qty} | ${fmt(i.qty*PRICE)}`);
+  const msg=["Hola MiliMars.","","Quiero pedir:","", ...lines,"",`Total: ${fmt(getTotal())} ARS`,"","Coordinamos pago y envío."].join("\n");
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+function sendOrder(){
+  if(!state.cart.length){showToast("Sumá una remera primero");return}
+  window.open(buildOrderLink(),"_blank","noopener");
+  showToast("Pedido listo para WhatsApp");
+}
+
+const openCart=()=>{el.cartPanel.classList.add("open");el.cartOverlay.classList.add("open");el.cartPanel.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"};
+const closeCart=()=>{el.cartPanel.classList.remove("open");el.cartOverlay.classList.remove("open");el.cartPanel.setAttribute("aria-hidden","true");document.body.style.overflow=""};
+function showToast(msg){el.toast.textContent=msg;el.toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.toast.classList.remove("show"),2400)}
+
+function init(){
+  buildTicker();loadCart();renderProducts();renderCart();
+  el.navWa.href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hola MiliMars, quiero ver las remeras.")}`;
+  el.heroCart.addEventListener("click",openCart);
+  el.cartToggle.addEventListener("click",openCart);
+  el.closeCart.addEventListener("click",closeCart);
+  el.cartOverlay.addEventListener("click",closeCart);
+  el.waBuy.addEventListener("click",sendOrder);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+}
+init();
+</script>
+</body>
+</html>
